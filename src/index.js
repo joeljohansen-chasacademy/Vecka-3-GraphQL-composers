@@ -2,7 +2,6 @@
 import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import composerRoutes from "./routes/composers.js";
 import { ApolloServer } from "@apollo/server";
 import { expressMiddleware } from "@as-integrations/express4";
 import { typeDefs, resolvers } from "./graphql/index.js";
@@ -17,10 +16,7 @@ const app = express();
 
 // Middleware to parse JSON requests
 app.use(express.json());
-app.use(cors());
-
-// Routes
-app.use("/api/composers", composerRoutes);
+//app.use(cors());
 
 app.use(
 	"/graphql",
@@ -29,33 +25,6 @@ app.use(
 	})
 );
 
-/* 
-
-// Root route
-app.get('/', (req, res) => {
-  res.json({ 
-    message: 'Composers API', 
-    endpoints: {
-      'GET /api/composers': 'Get all composers',
-      'GET /api/composers/:id': 'Get composer by ID',
-      'POST /api/composers': 'Create new composer',
-      'PUT /api/composers/:id': 'Update composer',
-      'DELETE /api/composers/:id': 'Delete composer'
-    }
-  });
-});
-
-// Error handling middleware
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ error: 'Something went wrong!' });
-});
-
-// 404 handler
-app.use('*', (req, res) => {
-  res.status(404).json({ error: 'Route not found' });
-});
- */
 // Connect to MongoDB
 const connectDB = async () => {
 	try {
